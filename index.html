@@ -9,11 +9,11 @@
     <title>Amirali Beigi — Full-Stack Engineer</title>
     <meta
       name="description"
-      content="Amirali Beigi — Full-Stack Engineer, available for new projects. 6+ years delivering end-to-end web and mobile products with React, Next.js, TypeScript and Node.js, including AI-integrated interfaces (streaming chat, MCP, agentic UX). Explore my interactive 3D portfolio."
+      content="Amirali Beigi — Full-Stack Engineer, available for new projects. 6+ years building end-to-end web and desktop products with React, Next.js, TypeScript, Node.js, Fastify, PostgreSQL, Redis and AI/MCP workflows. Explore my interactive 3D portfolio."
     />
     <meta
       name="keywords"
-      content="Amirali Beigi, Full-Stack Engineer, Full Stack Developer, Frontend Engineer, React, Next.js, TypeScript, Node.js, three.js, AI, portfolio, web developer"
+      content="Amirali Beigi, Full-Stack Engineer, Full Stack Developer, React, Next.js, TypeScript, Node.js, Fastify, PostgreSQL, Redis, Docker, MCP, AI, three.js, portfolio"
     />
     <meta name="author" content="Amirali Beigi" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -43,7 +43,7 @@
     <meta property="og:title" content="Amirali Beigi — Full-Stack Engineer" />
     <meta
       property="og:description"
-      content="Full-Stack Engineer, available for new projects — React, Next.js, TypeScript, Node.js and AI-integrated applications. Interactive 3D portfolio."
+      content="Full-Stack Engineer, available for new projects — React, Next.js, TypeScript, Node.js, PostgreSQL and AI/MCP systems. Interactive 3D portfolio."
     />
     <meta property="og:image" content="https://amiralibg.xyz/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -61,7 +61,7 @@
     <meta name="twitter:title" content="Amirali Beigi — Full-Stack Engineer" />
     <meta
       name="twitter:description"
-      content="Full-Stack Engineer, available for new projects — React, Next.js, TypeScript, Node.js, AI-integrated applications. Interactive 3D portfolio."
+      content="Full-Stack Engineer, available for new projects — React, Next.js, TypeScript, Node.js, PostgreSQL and AI/MCP systems. Interactive 3D portfolio."
     />
     <meta name="twitter:image" content="https://amiralibg.xyz/og-image.jpg" />
     <meta
@@ -75,7 +75,15 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Inline, because this styles #resume-text in <body> — the one thing
          that has to look right on the runs where the stylesheet or the bundle
@@ -170,48 +178,51 @@
     <main id="resume-text">
       <h1>Amirali Beigi</h1>
       <p class="subtitle">
-        Full-Stack Engineer — Next.js, TypeScript, Node.js, AI-integrated applications
+        Full-Stack Engineer — React, Next.js, TypeScript, Node.js, PostgreSQL
       </p>
       <p>
-        Full-stack engineer with 6+ years delivering end-to-end web and mobile products. My depth
-        is on the frontend — React, Next.js and TypeScript, leading teams and building UI systems
-        that hold up at a million users — and I carry that through the rest of the stack: Node.js
-        APIs, data models, Docker and CI/CD, shipped and maintained in production. Recently
-        focused on AI-integrated applications: streaming interfaces, MCP workflows, agentic
-        systems and real-time UX.
+        Full-stack engineer with 6+ years of experience, strongest on the frontend. Spent the last
+        four years leading a frontend team at Landin, rebuilding its page editor for mobile and
+        building Landin Studio, a new AI site builder. Recently built Dayere from scratch (20K+
+        verification inquiries via Instagram workflows) alongside product and integration work at
+        ProDirect, Go/WebSocket tooling, MCP servers, and native macOS apps in Swift and Rust.
+        Maintainer of Unstream (250+ stars) and Doran (85+ stars).
       </p>
 
       <h2>Experience</h2>
       <ul>
-        <li><strong>Senior Frontend Developer, Landin</strong> (2022 — Present) — no-code landing page builder serving 1M+ users. Led a frontend team of 3 and shipped 20+ production features.</li>
-        <li><strong>Frontend Engineer, Ply</strong> (2025 — 2026) — AI-powered client products for a UAE design studio.</li>
-        <li><strong>Frontend Engineer (Freelance), UrPlaza</strong> (2024)</li>
-        <li><strong>Co-founder &amp; CTO, Namaki</strong> (2022 — 2023)</li>
-        <li><strong>Frontend Developer, Cinemac (Jcoders)</strong> (2021 — 2022)</li>
-        <li><strong>Senior Frontend Developer, Doreddy</strong> (2020 — 2021)</li>
+        <li><strong>Full-Stack Engineer, ProDirect &amp; Dayere</strong> (2026 — Present) — built Dayere from scratch (Fastify, PostgreSQL, Redis, React, Astro) to 20K+ inquiries, worked across ProDirect (multi-workspace, Go/WebSocket Telegram + RTL help desk), and co-built Edict with an MCP server.</li>
+        <li><strong>Senior Frontend Engineer, Landin</strong> (2022 — Present) — built Landin Studio AI site builder from scratch, rebuilt the page editor for mobile, led 3 engineers, and shipped 20+ templates (+30% engagement, 1M+ users).</li>
+        <li><strong>Frontend Engineer, Ply</strong> (2025 — 2026) — token-streaming AI chat interfaces and three production client products on Next.js 16 and React 19.</li>
+        <li><strong>Frontend Engineer, Cinemac (Jcoders)</strong> (2021 — 2022) — VOD streaming platform for 10,000+ users, including smart-TV compatibility builds.</li>
+        <li><strong>Co-founder &amp; Frontend Engineer, Doreddy</strong> (2020 — 2021) — online classrooms with WebRTC live video.</li>
       </ul>
 
       <h2>Projects</h2>
       <ul>
-        <li><strong>Unstream</strong> — your music library, as files you actually own</li>
+        <li><strong>Unstream</strong> — your music library, as files you actually own (250+ stars)</li>
         <li><strong>Wake</strong> — a native browser where pages are columns in a trail, not tabs in a bar</li>
-        <li><strong>Doran</strong> — the missing Persian calendar toolkit for the web</li>
-        <li><strong>Marky</strong> — offline-first Markdown notes that stay plain files in your own folder</li>
+        <li><strong>Doran</strong> — twelve-package Persian (Jalali) calendar toolkit for the web (85+ stars)</li>
+        <li><strong>Marky</strong> — offline-first Markdown notes that stay plain files in your own folder, with MCP</li>
         <li><strong>Weft</strong> — a tiling window manager for macOS, with your shortcuts built in</li>
         <li><strong>Eshterakino</strong> — a local-first subscription tracker for the Iranian market</li>
         <li><strong>Redistal</strong> — a Redis GUI that feels like a Mac app, because it is one</li>
+        <li><strong>Pass</strong> — party games for one phone passed around the table</li>
         <li><strong>BoxBox</strong> — Formula One telemetry, replayed lap by lap</li>
         <li><strong>Velocitype</strong> — five typing games, one keyboard</li>
+        <li><strong>Nightslide</strong> — top-down pixel-art drift game on Phaser</li>
         <li><strong>Latent</strong> — a square, black-and-white camera for Android</li>
         <li><strong>Ganjino</strong> — savings goals priced in gold, not a currency that melts</li>
       </ul>
 
       <h2>Skills</h2>
       <p>
-        React.js, Next.js, Vue.js, Nuxt.js, React Native, TypeScript, JavaScript, Swift, SwiftUI,
-        Rust, Tauri, Kotlin, TailwindCSS,
-        shadcn/ui, SCSS, Material UI, Framer Motion, Zustand, Redux, TanStack Query, Node.js,
-        Express.js, MongoDB, Supabase, Docker, CI/CD, Git, Storybook, Jest, Sentry.
+        TypeScript, JavaScript, Swift, Go, Python, Rust, HTML, CSS, React, Next.js, Astro, Vue,
+        Nuxt, TailwindCSS, shadcn/ui, SCSS, Material UI, Framer Motion, SwiftUI, AppKit, WebKit,
+        Tauri, Zustand, Redux, TanStack Query, Node.js, Fastify, Express.js, FastAPI, PostgreSQL,
+        Redis, MongoDB, Drizzle, Supabase, REST, LLM integrations, Streaming chat interfaces,
+        MCP servers, Agent workflows, Docker, CI/CD, AWS Amplify, Git, Vite, Webpack, Vitest,
+        Playwright, Sentry.
       </p>
 
       <h2>Contact</h2>
@@ -233,15 +244,22 @@
             "@id": "https://amiralibg.xyz/#person",
             "name": "Amirali Beigi",
             "url": "https://amiralibg.xyz/",
-            "image": "https://amiralibg.xyz/apple-touch-icon.png",
+            "image": "https://amiralibg.xyz/og-image.jpg",
             "jobTitle": "Full-Stack Engineer",
-            "description": "Full-stack engineer with 6+ years delivering end-to-end web and mobile products with React, Next.js, TypeScript and Node.js, including AI-integrated interfaces.",
+            "description": "Full-stack engineer with 6+ years building end-to-end web and desktop products with React, Next.js, TypeScript, Node.js, Fastify, PostgreSQL, Redis and AI/MCP workflows.",
             "email": "mailto:amiralibgi.dev@gmail.com",
-            "worksFor": {
-              "@type": "Organization",
-              "name": "Landin",
-              "url": "https://landin.ir"
-            },
+            "worksFor": [
+              {
+                "@type": "Organization",
+                "name": "ProDirect & Dayere",
+                "url": "https://dayere.ai"
+              },
+              {
+                "@type": "Organization",
+                "name": "Landin",
+                "url": "https://landin.ir"
+              }
+            ],
             "sameAs": [
               "https://github.com/amiralibg",
               "https://linkedin.com/in/amiralibeigi",
@@ -252,8 +270,14 @@
               "Next.js",
               "TypeScript",
               "Node.js",
-              "Express.js",
-              "React Native",
+              "Fastify",
+              "PostgreSQL",
+              "Redis",
+              "Docker",
+              "Go",
+              "Swift",
+              "Rust",
+              "MCP",
               "three.js",
               "AI-integrated applications"
             ]

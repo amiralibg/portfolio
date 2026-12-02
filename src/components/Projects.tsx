@@ -44,7 +44,7 @@ export function Projects({ openSlug, onOpenChange }: ProjectsProps) {
             <button className={`feat${i % 2 ? ' flip' : ''}`} key={p.slug} onClick={() => setActive(p)}>
               <span className="feat-media">
                 {p.cover ? (
-                  <img src={p.cover} alt={`${p.name} preview`} loading="lazy" />
+                  <img src={p.cover} alt={`${p.name} preview`} loading="lazy" decoding="async" />
                 ) : (
                   <CoverArt name={p.name} tagline={p.tagline} />
                 )}
@@ -85,7 +85,7 @@ export function Projects({ openSlug, onOpenChange }: ProjectsProps) {
             <button className="proj-card" key={p.slug} onClick={() => setActive(p)}>
               <span className="proj-thumb">
                 {p.cover ? (
-                  <img src={p.cover} alt={`${p.name} preview`} loading="lazy" />
+                  <img src={p.cover} alt={`${p.name} preview`} loading="lazy" decoding="async" />
                 ) : (
                   <CoverArt name={p.name} />
                 )}

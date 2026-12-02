@@ -20,7 +20,7 @@ export interface SkillGroup {
 export const resume = {
   name: 'Amirali Beigi',
   title: 'Full-Stack Engineer',
-  tagline: 'Next.js • TypeScript • Node.js • AI-integrated Applications',
+  tagline: 'React • Next.js • TypeScript • Node.js • PostgreSQL',
   email: 'amiralibgi.dev@gmail.com',
   links: {
     github: 'https://github.com/amiralibg',
@@ -33,7 +33,7 @@ export const resume = {
     open: true,
     headline: 'Currently available for new projects',
     closedHeadline: 'Open to interesting work',
-    note: 'Taking on full-time roles and select freelance projects.',
+    note: 'Taking on full-time roles and select freelance projects — open to remote.',
     timezone: 'GMT+3:30 · Tehran',
     response: 'replies within 24 hours',
   },
@@ -42,195 +42,176 @@ export const resume = {
     {
       title: 'End-to-end products',
       blurb:
-        'Next.js / React apps taken from idea to production — architecture, UI systems, the API behind them, and the deploy.',
+        'Full-stack web apps from schema to deploy — React / Next.js UIs, Fastify / Node.js APIs, PostgreSQL, Redis, and Docker CI.',
     },
     {
-      title: 'AI interfaces',
+      title: 'AI & MCP systems',
       blurb:
-        'Streaming chat UIs, MCP-powered workflows, and agentic product experiences that feel instant.',
+        'Resumable streaming interfaces, AI site builders, MCP servers, and agentic product workflows that feel instant.',
     },
     {
-      title: 'Frontend leadership',
+      title: 'Engineering leadership',
       blurb:
-        'Mentoring, code-review culture, and scalable component architecture for growing teams.',
+        'Mentoring, code-review culture, testing budgets, and scalable component architecture for growing teams.',
     },
   ],
   about:
-    'Full-stack engineer with 6+ years delivering end-to-end web and mobile ' +
-    'products. My depth is on the frontend — React, Next.js and TypeScript, ' +
-    'leading teams and building UI systems that hold up at a million users — and ' +
-    'I carry that through the rest of the stack: Node.js APIs, data models, ' +
-    'Docker and CI/CD, shipped and maintained in production. Recently focused on ' +
-    'AI-integrated applications: streaming interfaces, MCP workflows, agentic ' +
-    'systems and real-time UX. I care about clean architecture, code that stays ' +
-    'maintainable, and products that are fast without being joyless to use.',
+    'Full-stack engineer with 6+ years of experience, strongest on the frontend. ' +
+    'Spent the last four years leading a frontend team at Landin, rebuilding its ' +
+    'page editor for mobile and building Landin Studio, a new AI site builder. ' +
+    'Recently built Dayere from scratch (20K+ verification inquiries via Instagram ' +
+    'workflows) alongside product and integration work at ProDirect, Go/WebSocket ' +
+    'tooling, MCP servers, and native macOS apps in Swift and Rust. Maintainer of ' +
+    'Unstream (250+ stars) and Doran (85+ stars).',
   highlights: [
     '6+ years of experience',
-    'End-to-end delivery',
-    'Frontend leadership',
-    'AI-integrated products',
+    'Full-stack delivery',
+    'AI & MCP workflows',
+    'Open-source maintainer',
   ],
   experience: [
+    {
+      slug: 'prodirect-dayere',
+      company: 'ProDirect & Dayere',
+      name: 'ProDirect & Dayere',
+      role: 'Full-Stack Engineer · Part-time',
+      period: '2026 — Present',
+      year: '2026 — Present',
+      kind: 'product',
+      cover: '/projects/dayere.webp',
+      gallery: ['/projects/prodirect.webp', '/projects/edict.webp'],
+      tagline: 'Instagram automation SaaS (ProDirect) and seller verification (Dayere)',
+      blurb: 'Instagram automation SaaS (ProDirect) and seller verification platform (Dayere).',
+      points: [
+        'Built Dayere (dayere.ai) from scratch across a Fastify/TypeScript API, PostgreSQL, Redis, React dashboard and admin apps, and an Astro landing page. Scaled to 20K+ verification inquiries, backed by Vitest suites, Docker CI, and a ≥95 Lighthouse performance budget.',
+        'Built Dayere’s verification, payment, and Instagram DM/comment workflows with idempotent message handling and Redis-backed concurrency control.',
+        'Worked across ProDirect (prodirect.ai), building multi-workspace support, store-builder features, webhook integrations, and the Telegram channel and bilingual RTL inbox UI for its Go/WebSocket help desk.',
+        'Co-built Edict (github.com/edicthq/edict), an open-source issue tracker for AI coding agents with a built-in MCP server; built its interactive landing page, desktop tab shell, and email delivery.',
+      ],
+      story: {
+        problem:
+          'Instagram sellers needed trustworthy verification under spiky DM and comment ' +
+          'traffic, ProDirect needed multi-workspace automation and a unified help desk, ' +
+          'and AI coding agents needed an issue tracker built for them.',
+        built:
+          'Built Dayere from scratch (Fastify/TypeScript API, PostgreSQL, Redis, React ' +
+          'dashboard/admin, Astro landing) with idempotent Instagram workflows and Redis ' +
+          'concurrency control; shipped multi-workspace, store-builder, webhook, and ' +
+          'Telegram/RTL help desk features on ProDirect; and co-built Edict with its MCP ' +
+          'server, interactive landing page, desktop tab shell, and email delivery.',
+        impact:
+          'Dayere scaled to 20K+ verification inquiries, backed by Vitest suites, Docker CI, ' +
+          'and a ≥95 Lighthouse performance budget.',
+      },
+      metrics: [
+        { value: '20K+', label: 'inquiries' },
+        { value: '≥95', label: 'Lighthouse budget' },
+        { value: 'MCP', label: 'agent tracker' },
+      ],
+      tech: ['TypeScript', 'React 19', 'Fastify', 'Astro', 'Go', 'PostgreSQL', 'Redis', 'Drizzle', 'Docker', 'Vitest', 'MCP'],
+      links: { live: 'https://dayere.ai', github: 'https://github.com/edicthq/edict' },
+    },
     {
       slug: 'landin',
       company: 'Landin',
       name: 'Landin',
-      role: 'Senior Frontend Developer',
+      role: 'Senior Frontend Engineer · Full-time',
       period: '2022 — Present',
       year: '2022 — Present',
       kind: 'product',
-      tagline: 'No-code landing pages for more than a million users',
-      blurb: 'Landing page builder platform.',
+      cover: '/projects/landin-studio.webp',
+      gallery: ['/projects/landin.webp'],
+      tagline: 'No-code landing page builder (1M+ users) and Landin Studio AI builder',
+      blurb: 'No-code landing page builder (landin.ir) and AI site studio (landin.studio).',
       points: [
-        'Led and mentored a frontend team of 3 developers within an agile product environment.',
-        'Architected and developed 20+ production features and templates across the builder ecosystem.',
-        'Built scalable, responsive UI systems focused on performance and maintainability.',
-        'Contributed to platform improvements that increased user engagement by 30%.',
+        'Built Landin Studio (landin.studio) from scratch: a new AI website builder where users chat in Persian to generate a live React site they can visually edit and publish, using resumable SSE generation, cross-tab BroadcastChannel sync, and live postMessage iframe patching.',
+        'Rebuilt the main page editor solo, taking it from desktop-only to mobile so people can build and publish landing pages from a phone.',
+        'Led a team of three frontend engineers, running code reviews, sprint planning, and product handoff; implemented a single-flight JWT refresh layer with transient retry backoff and Vitest coverage across shared modules.',
+        'Built 20+ templates and the shared component system behind the builder and its templates; user engagement grew 30% over that period.',
       ],
       story: {
         problem:
-          'Non-technical marketers need production-quality landing pages without a ' +
-          'developer — on a builder that has to stay fast and stable as it grows.',
+          'Non-technical marketers needed both a mobile-ready visual page editor and an AI ' +
+          'studio where chatting in Persian produces a live, editable React site without ' +
+          'dropping streams or losing edits across tabs.',
         built:
-          'Led a frontend team of three across the builder ecosystem: architected 20+ ' +
-          'production features and templates, and built the scalable, responsive UI ' +
-          'systems the platform runs on.',
+          'Built Landin Studio from scratch with resumable SSE generation, cross-tab ' +
+          'BroadcastChannel sync, and live postMessage iframe patching; rebuilt the main ' +
+          'page editor solo for mobile; shipped 20+ templates; led three engineers; and ' +
+          'implemented single-flight JWT refresh with Vitest coverage across shared modules.',
         impact:
-          'The platform now serves 1M+ users, and builder improvements I shipped ' +
-          'contributed to a 30% lift in user engagement.',
+          'The platform serves 1M+ users across mobile and desktop, and the builder and ' +
+          'template improvements drove a 30% lift in user engagement.',
       },
       metrics: [
         { value: '1M+', label: 'users' },
         { value: '+30%', label: 'engagement' },
-        { value: '20+', label: 'features shipped' },
+        { value: '20+', label: 'templates' },
       ],
-      tech: ['React', 'Next.js', 'TypeScript', 'TailwindCSS', 'Redux', 'TanStack Query', 'Framer Motion'],
+      tech: ['React', 'Next.js', 'TypeScript', 'Vite', 'TailwindCSS', 'Redux', 'TanStack Query', 'Framer Motion', 'Vitest'],
       links: { live: 'https://landin.ir' },
     },
     {
       slug: 'ply',
       company: 'Ply',
       name: 'Ply',
-      role: 'Frontend Engineer',
+      role: 'Frontend Engineer · Part-time',
       period: '2025 — 2026',
       year: '2025 — 2026',
       kind: 'product',
       tagline: 'AI-powered client products for a UAE design studio',
-      blurb: 'Design and development studio building modern web products and digital platforms.',
+      blurb: 'Design studio in the UAE building web products for clients.',
       points: [
-        'Delivered and maintained multiple production projects for UAE-based clients.',
-        'Built AI-powered chat interfaces with real-time response streaming.',
-        'Developed responsive, animation-rich user experiences with modern React ecosystems.',
-        'Contributed to the main Ply marketing website and frontend architecture.',
+        'Built AI chat interfaces that stream responses token by token instead of waiting for the full reply.',
+        'Took three client products from design handoff to production on Next.js 16 and React 19.',
+        'Worked on Ply’s own site and the shared Next.js and shadcn starter new client projects build from.',
       ],
       story: {
         problem:
           'LLM products live or die on perceived latency — a chat UI that waits for a ' +
           'complete response feels broken, however fast the model actually is.',
         built:
-          'Built AI chat interfaces with token-level response streaming, plus several ' +
-          'production client products on Next.js 16 / React 19 — and contributed to the ' +
-          'studio’s own marketing site and shared frontend architecture.',
+          'Built token-by-token streaming AI chat interfaces, took three client products ' +
+          'from design handoff to production on Next.js 16 and React 19, and worked on ' +
+          'Ply’s own site and shared Next.js + shadcn starter.',
         impact:
-          'Conversational products that feel instant from the first token, delivered ' +
-          'across multiple UAE client engagements.',
+          'Shipped three production client products and a reusable studio starter with ' +
+          'conversational UX that feels instant from the first token.',
       },
       metrics: [
+        { value: '3', label: 'client products' },
         { value: 'live', label: 'token streaming' },
-        { value: 'multi', label: 'client products' },
       ],
-      tech: ['Next.js 16', 'React 19', 'TypeScript', 'TailwindCSS', 'shadcn/ui', 'Supabase', 'Zustand', 'AWS Amplify', 'Sentry'],
-    },
-    {
-      slug: 'urplaza',
-      company: 'UrPlaza',
-      name: 'UrPlaza',
-      role: 'Frontend Engineer · Freelance',
-      period: '2024',
-      year: '2024',
-      kind: 'freelance',
-      tagline: 'A B2B and B2C marketplace frontend, built solo',
-      blurb: 'Freelance engagement — marketplace platform serving both business and consumer users.',
-      points: [
-        'Designed and built the entire frontend independently as a one-person team.',
-        'Architected the Next.js application structure and a shadcn-based component system.',
-        'Owned the client-side state layer across both the B2B and B2C surfaces.',
-      ],
-      story: {
-        problem:
-          'A marketplace platform serving both business and consumer audiences needed a ' +
-          'complete, polished frontend — fast, and with no frontend team to build it.',
-        built:
-          'Designed and built the whole frontend independently: Next.js app architecture, ' +
-          'a shadcn-based component system, and the state layer serving both audiences.',
-        impact: 'Shipped a production marketplace frontend as a one-person team.',
-      },
-      metrics: [
-        { value: 'solo', label: 'frontend build' },
-        { value: 'B2B+B2C', label: 'two audiences' },
-      ],
-      tech: ['Next.js', 'TailwindCSS', 'shadcn/ui', 'Zustand'],
-    },
-    {
-      slug: 'namaki',
-      company: 'Namaki',
-      name: 'Namaki',
-      role: 'Co-founder & CTO',
-      period: '2022 — 2023',
-      year: '2022 — 2023',
-      kind: 'startup',
-      tagline: 'Green-tech recycling logistics, from zero',
-      blurb: 'Green-tech startup focused on recycling and waste collection workflows.',
-      points: [
-        'Designed the platform architecture and database structure.',
-        'Built the MVP application, admin panel, and API infrastructure.',
-        'Led technical roadmap planning and feature prioritization.',
-      ],
-      story: {
-        problem:
-          'Recycling pickup in Iran ran on phone calls and paper routes — no way for ' +
-          'households to book a collection or for operators to plan a round.',
-        built:
-          'Co-founded the company and owned everything technical: platform architecture, ' +
-          'database design, the MVP app, the operator admin panel, and the API behind ' +
-          'both — with OpenStreetMap driving collection routing.',
-        impact:
-          'Took a green-tech idea to a working product, and set the technical roadmap ' +
-          'the team built against.',
-      },
-      metrics: [
-        { value: 'CTO', label: 'co-founder' },
-        { value: '0→1', label: 'MVP shipped' },
-      ],
-      tech: ['React Native', 'Next.js', 'Express.js', 'MongoDB', 'OpenStreetMap'],
+      tech: ['Next.js 16', 'React 19', 'TypeScript', 'shadcn/ui', 'Supabase', 'Zustand', 'AWS Amplify', 'Sentry'],
     },
     {
       slug: 'cinemac',
       company: 'Cinemac (Jcoders)',
       name: 'Cinemac',
-      role: 'Frontend Developer',
+      role: 'Frontend Engineer · Full-time',
       period: '2021 — 2022',
       year: '2021 — 2022',
       kind: 'product',
-      tagline: 'Video-on-demand for 10,000+ viewers',
-      blurb: 'Streaming platform providing video-on-demand services to over 10,000 users.',
+      tagline: 'Video-on-demand streaming platform, 10,000+ users',
+      blurb: 'Video-on-demand streaming platform, 10,000+ users.',
       points: [
-        'Developed frontend features for the streaming platform and media player experience.',
-        'Improved accessibility and engagement through keyboard shortcuts and subtitle systems.',
-        'Built compatibility support for older TV platforms through Webpack and Babel optimizations.',
+        'Built frontend features for the streaming site and video player, including keyboard shortcuts and subtitle support.',
+        'Kept a separate Webpack and Babel compatibility build so the site ran reliably on older smart-TV browsers.',
       ],
       story: {
         problem:
           'A streaming service needed a player experience that worked everywhere — ' +
-          'including years-old smart TV browsers with no modern JavaScript support.',
+          'including years-old smart-TV browsers with no modern JavaScript support.',
         built:
-          'Developed the streaming frontend and media player: keyboard shortcuts, ' +
-          'subtitle systems, and Webpack/Babel builds targeting legacy TV platforms.',
+          'Built frontend features for the streaming site and video player — keyboard ' +
+          'shortcuts and subtitle support — alongside a separate Webpack and Babel ' +
+          'compatibility build for older smart-TV browsers.',
         impact:
-          'Accessible, engaging playback for 10,000+ users across devices old and new.',
+          'Reliable, accessible playback for 10,000+ users across modern desktops and ' +
+          'legacy smart TVs.',
       },
       metrics: [
-        { value: '10k+', label: 'viewers' },
+        { value: '10k+', label: 'users' },
         { value: 'TV', label: 'legacy support' },
       ],
       tech: ['Nuxt.js', 'Video.js', 'Webpack', 'Babel', 'SCSS'],
@@ -239,45 +220,54 @@ export const resume = {
       slug: 'doreddy',
       company: 'Doreddy',
       name: 'Doreddy',
-      role: 'Senior Frontend Developer',
+      role: 'Co-founder & Frontend Engineer · Full-time',
       period: '2020 — 2021',
       year: '2020 — 2021',
-      kind: 'product',
-      tagline: 'Live classrooms, built when schools closed',
-      blurb: 'Online education platform built during the COVID pandemic with real-time communication.',
+      kind: 'startup',
+      tagline: 'Online classrooms, built when schools closed for COVID',
+      blurb: 'Online classrooms, built when schools closed for COVID.',
       points: [
-        'Led development of the majority of the frontend application.',
-        'Implemented WebRTC-based real-time video communication.',
-        'Designed highly interactive UI experiences for students and teachers.',
+        'Co-founded the product and built most of the frontend, including the WebRTC layer for live video between students and teachers.',
+        'Designed the classroom UI and reworked it directly as teachers reported what wasn’t working.',
       ],
       story: {
         problem:
           'COVID closed classrooms overnight, and teachers needed to run real lessons ' +
           'online — not just a video call, but a room built for teaching.',
         built:
-          'Led most of the frontend build and implemented the WebRTC layer for real-time ' +
-          'video, alongside the interactive classroom UI for students and teachers.',
+          'Co-founded the product and built most of the frontend, including the WebRTC ' +
+          'layer for live video between students and teachers, iterating directly on the ' +
+          'classroom UI from teacher feedback.',
         impact:
-          'A working remote classroom shipped under pandemic time pressure.',
+          'A working remote classroom shipped under pandemic time pressure and refined ' +
+          'around real classroom workflows.',
       },
       metrics: [
-        { value: 'WebRTC', label: 'real-time video' },
-        { value: 'live', label: 'classrooms' },
+        { value: 'WebRTC', label: 'live video' },
+        { value: '0→1', label: 'co-founded' },
       ],
-      tech: ['React.js', 'SCSS', 'Material UI', 'Socket.io', 'WebRTC', 'Express.js', 'MongoDB'],
+      tech: ['React.js', 'Socket.io', 'WebRTC', 'Material UI', 'Express.js', 'MongoDB'],
     },
   ] satisfies ExperienceItem[],
   skills: [
-    { group: 'Frontend', items: ['React.js', 'Next.js', 'Vue.js', 'Nuxt.js', 'React Native'] },
-    { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Swift', 'Rust', 'Kotlin', 'HTML', 'CSS'] },
-    { group: 'UI & Styling', items: ['TailwindCSS', 'shadcn/ui', 'SCSS', 'Material UI', 'Framer Motion'] },
-    { group: 'State & Data', items: ['Zustand', 'Redux', 'TanStack Query'] },
-    { group: 'Native & Desktop', items: ['SwiftUI', 'AppKit', 'WebKit', 'Tauri', 'Jetpack Compose'] },
-    { group: 'Backend & Infra', items: ['Node.js', 'Express.js', 'MongoDB', 'Supabase', 'Docker', 'CI/CD'] },
+    { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Swift', 'Go', 'Python', 'Rust', 'HTML', 'CSS'] },
     {
-      group: 'AI & Modern Tooling',
-      items: ['LLM integrations', 'AI streaming interfaces', 'MCP workflows', 'Agentic systems', 'Real-time AI UX'],
+      group: 'Frontend',
+      items: ['React', 'Next.js', 'Astro', 'Vue', 'Nuxt', 'TailwindCSS', 'shadcn/ui', 'SCSS', 'Material UI', 'Framer Motion'],
     },
-    { group: 'Tools', items: ['Git', 'Webpack', 'Storybook', 'Jest', 'AWS Amplify', 'Sentry'] },
+    { group: 'Desktop', items: ['SwiftUI', 'AppKit', 'WebKit', 'Tauri'] },
+    { group: 'State & Data', items: ['Zustand', 'Redux', 'TanStack Query'] },
+    {
+      group: 'Backend',
+      items: ['Node.js', 'Fastify', 'Express.js', 'FastAPI', 'PostgreSQL', 'Redis', 'MongoDB', 'Drizzle', 'Supabase', 'REST'],
+    },
+    {
+      group: 'AI',
+      items: ['LLM integrations', 'Streaming chat interfaces', 'MCP servers', 'Agent workflows'],
+    },
+    {
+      group: 'Infra & Tools',
+      items: ['Docker', 'CI/CD', 'AWS Amplify', 'Git', 'Vite', 'Webpack', 'Vitest', 'Playwright', 'Sentry'],
+    },
   ] satisfies SkillGroup[],
 }

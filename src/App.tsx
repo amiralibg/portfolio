@@ -105,17 +105,30 @@ export default function App() {
   // Mobile scroll: map the intro progress to the modal's scale-open scrub. The
   // camera nudges toward the laptop first (CameraRig, capped), then from
   // MODAL_START on the modal scales + fades in until fully open. No-op on desktop.
-  const applyIntro = useCallback((p: number) => {
-    const el = modalRef.current
-    if (!el) return
-    const MODAL_START = 0.9
-    const mp = Math.min(1, Math.max(0, (p - MODAL_START) / (1 - MODAL_START)))
-    const e = mp * mp * (3 - 2 * mp) // smoothstep
-    el.style.opacity = String(e)
-    el.style.transform = `scale(${0.82 + 0.18 * e})`
-    el.style.borderRadius = `${(1 - e) * 34}px`
-    el.style.pointerEvents = e > 0.98 ? 'auto' : 'none'
-  }, [])
+  //
+  // Desktop uses the same overlay as a full-size desktop: the camera flies in
+  // until the panel covers the viewport, and the overlay only fades (no scale —
+  // it has to land exactly on the 3D screen behind it). `glide` is for jumps
+  // that skip the scrub (rail, deep links, Esc): it lets CSS ease the opacity,
+  // waiting on the way in for the camera to arrive.
+  const applyIntro = useCallback(
+    (p: number, glide = false) => {
+      const el = modalRef.current
+      if (!el) return
+      const MODAL_START = isMobile ? 0.9 : 0.86
+      const mp = Math.min(1, Math.max(0, (p - MODAL_START) / (1 - MODAL_START)))
+      const e = mp * mp * (3 - 2 * mp) // smoothstep
+      el.classList.toggle('glide', glide)
+      el.style.transitionDelay = glide && e > 0.5 ? '0.5s' : '0s'
+      el.style.opacity = String(e)
+      if (isMobile) {
+        el.style.transform = `scale(${0.82 + 0.18 * e})`
+        el.style.borderRadius = `${(1 - e) * 34}px`
+      }
+      el.style.pointerEvents = e > 0.98 ? 'auto' : 'none'
+    },
+    [isMobile],
+  )
 
   // The scrub overlay only mounts once the loader reveals, which is the same
   // tick a deep link calls openAt — so applyIntro(1) runs against a null ref
@@ -131,36 +144,38 @@ export default function App() {
 
   const exitScroll = useCallback(() => {
     zoomProgressRef.current = 0
-    applyIntro(0)
+    applyIntro(0, !isMobile)
     setEngagedBoth(false)
-  }, [applyIntro, setEngagedBoth])
+  }, [applyIntro, setEngagedBoth, isMobile])
 
   const onSceneReady = useCallback(() => setSceneReady(true), [])
 
+  // The overlay plays its exit first, then unmounts. On desktop the camera
+  // starts pulling back in the same moment (see zoomed3D), so the fade reveals
+  // the laptop already receding.
   const closeResume = useCallback(() => {
-    if (!zoomedRef.current) return
-    if (!isMobile) {
-      setZoomed(false)
-      return
-    }
-    if (closingRef.current) return
+    if (!zoomedRef.current || closingRef.current) return
     closingRef.current = true
     setOverlayClosing(true)
-    setTimeout(() => {
-      closingRef.current = false
-      setOverlayClosing(false)
-      setZoomed(false)
-    }, 420)
+    setTimeout(
+      () => {
+        closingRef.current = false
+        setOverlayClosing(false)
+        setZoomed(false)
+      },
+      isMobile ? 420 : 320,
+    )
   }, [isMobile])
 
   // Jump straight to the screen (desktop click / rail) at a specific tab.
   const jumpTo = useCallback(
     (index: number) => {
       zoomProgressRef.current = 1
+      applyIntro(1, true)
       setEngagedBoth(true)
       navigate(index, 'top')
     },
-    [navigate, setEngagedBoth],
+    [navigate, setEngagedBoth, applyIntro],
   )
 
   // Mobile scroll: tapping the laptop opens the modal fully (skips the scrub).
@@ -303,14 +318,33 @@ export default function App() {
     navigate,
     exit: exitScroll,
     snap: reducedMotion,
-    // Mobile maps intro progress to the modal scrub; desktop uses the camera.
-    onIntroProgress: mobileScrollActive ? applyIntro : undefined,
+    // Drives the overlay: a scale-open scrub on mobile, a late fade on desktop.
+    onIntroProgress: applyIntro,
   })
 
-  // Interactive mobile opens the resume as a fullscreen modal (tap to open).
-  const zoomed3D = zoomed && !isMobile
+  // Desktop: the camera is flown into the screen. It lets go the moment the
+  // overlay starts closing. (Mobile never zooms; it opens a modal instead.)
+  const zoomed3D = zoomed && !isMobile && !overlayClosing
   // Whether the on-screen resume is "live": engaged in scroll mode, zoomed otherwise
   const screenActive = scrollActive || mobileScrollActive ? engaged : zoomed3D
+
+  // Once the full-size desktop has settled over the canvas there is nothing
+  // left to see behind it, so stop rendering the scene. The delay covers the
+  // fly-in and the fade; it resets as soon as the desktop starts to leave.
+  const covered = !isMobile && (mode === 'scroll' ? engaged : zoomed && !overlayClosing)
+  const [settled, setSettled] = useState(false)
+  useEffect(() => {
+    if (!covered) return
+    const t = setTimeout(() => setSettled(true), 1400)
+    return () => {
+      clearTimeout(t)
+      setSettled(false)
+    }
+  }, [covered])
+
+  const guided = scrollActive || mobileScrollActive
+  const overlayClass = isMobile ? 'mobile-overlay' : 'os-fullbleed'
+  const overlayVariant = isMobile ? 'overlay' : 'screen'
 
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
 
@@ -354,7 +388,7 @@ export default function App() {
     const close = guidedMobile ? exitScroll : closeResume
     const onDblClick = (e: MouseEvent) => {
       const t = e.target
-      if (t instanceof Element && t.closest('.screen-content, .mobile-overlay, button')) return
+      if (t instanceof Element && t.closest('.screen-content, .mobile-overlay, .os-fullbleed, button')) return
       close()
     }
     let lastTap = 0
@@ -392,6 +426,8 @@ export default function App() {
           }
           scrollMode={scrollActive || mobileScrollActive}
           cameraMaxZoom={mobileScrollActive ? 0.5 : 1}
+          cover={!isMobile}
+          paused={covered && settled}
           zoomProgressRef={zoomProgressRef}
           section={section}
           onSectionChange={changeSection}
@@ -404,7 +440,6 @@ export default function App() {
             dismissNotif()
           }}
           onNotifDismiss={dismissNotif}
-          bodyRef={isMobile ? undefined : bodyRef}
           reducedMotion={reducedMotion}
           onReady={onSceneReady}
         />
@@ -501,13 +536,9 @@ export default function App() {
         </div>
       )}
 
-      {zoomed3D && (
-        <button className="back-button" onClick={closeResume}>
-          ← back <kbd>esc</kbd>
-        </button>
-      )}
-
-      {scrollActive && ready && (
+      {/* Hidden once engaged: the full-size desktop has its own tabs, and page
+          chrome floating over it would break the illusion. */}
+      {scrollActive && ready && !engaged && (
         <nav className="scroll-rail" aria-label="Resume sections">
           <button
             className={`rail-item${engaged ? '' : ' active'}`}
@@ -531,13 +562,17 @@ export default function App() {
         </nav>
       )}
 
-      {zoomed && isMobile && (
-        <div className={`mobile-overlay${overlayClosing ? ' closing' : ''}`}>
+      {/* The desktop people actually use. Mobile: a fullscreen modal over the
+          laptop. Desktop: the full-size OS, fading in once the camera has
+          flown the 3D screen up to cover the viewport. */}
+      {zoomed && (
+        <div key={overlayClass} className={`${overlayClass}${overlayClosing ? ' closing' : ''}`}>
           <ResumeScreen
             zoomed
             theme={theme}
             onToggleTheme={toggleTheme}
-            variant="overlay"
+            variant={overlayVariant}
+            onExit={isMobile ? undefined : closeResume}
             section={section}
             onSectionChange={changeSection}
             detailSlug={detailSlug}
@@ -553,14 +588,16 @@ export default function App() {
         </div>
       )}
 
-      {/* Mobile scroll mode: always mounted, scaled open by the scroll scrub. */}
-      {mobileScrollActive && ready && (
-        <div className="mobile-overlay scroll-scrub" ref={attachModal}>
+      {/* Scroll mode: always mounted, opened by the scroll scrub. */}
+      {guided && ready && (
+        <div key={overlayClass} className={`${overlayClass} scroll-scrub`} ref={attachModal}>
           <ResumeScreen
             zoomed={engaged}
             theme={theme}
             onToggleTheme={toggleTheme}
-            variant="overlay"
+            variant={overlayVariant}
+            scrollMode
+            onExit={isMobile ? undefined : exitScroll}
             section={section}
             onSectionChange={changeSection}
             detailSlug={detailSlug}
@@ -599,14 +636,15 @@ function LoadingScreen({ sceneReady, onReveal }: { sceneReady: boolean; onReveal
   const [phase, setPhase] = useState<'loading' | 'exit' | 'gone'>('loading')
   const [mountedAt] = useState(() => Date.now())
 
-  // Ease toward the target: ~92% while loading, snapping to 100% when ready.
+  // Ease toward the target: ~92% while loading, snapping briskly to 100% when ready.
   useEffect(() => {
     if (phase !== 'loading') return
     let raf = 0
     const tick = () => {
       setProgress((p) => {
         const target = sceneReady ? 100 : 92
-        const next = p + (target - p) * 0.05
+        const rate = sceneReady ? 0.22 : 0.06
+        const next = p + (target - p) * rate
         return sceneReady && next > 99.5 ? 100 : next
       })
       raf = requestAnimationFrame(tick)
@@ -618,7 +656,7 @@ function LoadingScreen({ sceneReady, onReveal }: { sceneReady: boolean; onReveal
   useEffect(() => {
     if (new URLSearchParams(location.search).has('loader')) return // debug: freeze loader
     if (phase !== 'loading' || !sceneReady || progress < 99.9) return
-    const wait = Math.max(0, 1400 - (Date.now() - mountedAt))
+    const wait = Math.max(0, 450 - (Date.now() - mountedAt))
     const t = setTimeout(() => setPhase('exit'), wait)
     return () => clearTimeout(t)
   }, [sceneReady, progress, phase, mountedAt])
@@ -640,7 +678,7 @@ function LoadingScreen({ sceneReady, onReveal }: { sceneReady: boolean; onReveal
   useEffect(() => {
     if (phase !== 'exit') return
     onReveal()
-    const t = setTimeout(() => setPhase('gone'), 1600)
+    const t = setTimeout(() => setPhase('gone'), 950)
     return () => clearTimeout(t)
   }, [phase, onReveal])
 

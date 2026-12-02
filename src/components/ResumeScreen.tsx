@@ -21,6 +21,7 @@ import {
   XAppIcon,
 } from './AppIcons'
 import { SECTIONS } from './sections'
+import { Cursors } from '../presence/Cursors'
 import type { SectionId } from './sections'
 import {
   AppleIcon,
@@ -85,6 +86,8 @@ interface ResumeScreenProps {
   onNotifDismiss?: () => void
   /** Forwarded to the scrollable body so scroll mode can drive it. */
   bodyRef?: RefObject<HTMLDivElement | null>
+  /** Leave the full-size desktop and pull back out to the laptop. */
+  onExit?: () => void
 }
 
 export function ResumeScreen({
@@ -102,6 +105,7 @@ export function ResumeScreen({
   onNotifClick,
   onNotifDismiss,
   bodyRef,
+  onExit,
 }: ResumeScreenProps) {
   const [internalSection, setInternalSection] = useState<SectionId>('about')
   const section = controlledSection ?? internalSection
@@ -116,6 +120,8 @@ export function ResumeScreen({
   const [termState, setTermState] = useState<TermState>('closed')
   const [aboutOpen, setAboutOpen] = useState(false)
   const [front, setFront] = useState<WinId>('resume')
+  /** Other visitors on this desktop right now (full-size desktop only). */
+  const [peers, setPeers] = useState(0)
   const [bounce, setBounce] = useState<'resume' | 'terminal' | null>(null)
   const { targetRef: winDragRef, onTitlePointerDown, onResizePointerDown } = useDraggable()
   const winTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -208,6 +214,7 @@ export function ResumeScreen({
       },
       'sep',
       { label: 'Contact Amirali…', onSelect: () => goTo('hire') },
+      ...(onExit ? ['sep' as const, { label: 'Sleep', shortcut: 'esc', onSelect: onExit }] : []),
     ],
   }
   const appMenu: Menu = {
@@ -377,6 +384,14 @@ export function ResumeScreen({
             <SearchIcon size={15} />
           </button>
         )}
+        {peers > 0 && (
+          <span
+            className="menubar-peers"
+            title="Other visitors on this desktop right now. Faint cursors are replays of earlier visits."
+          >
+            {peers} here now
+          </span>
+        )}
         {resume.availability.open && (
           <button
             className="menubar-status"
@@ -415,7 +430,7 @@ export function ResumeScreen({
             <img className="macnotif-icon" src={avatar} alt="" />
             <span className="macnotif-text">
               <strong>{resume.name}</strong>
-              <span>Available for new projects — hiring frontend? Let’s talk.</span>
+              <span>Available for new projects — hiring a full-stack engineer? Let’s talk.</span>
             </span>
             <span className="macnotif-time">now</span>
             <button
@@ -500,10 +515,10 @@ export function ResumeScreen({
                 ? 'double-tap empty space to close'
                 : scrollMode
                   ? zoomed
-                    ? 'scroll to browse · scroll up or esc to zoom out'
+                    ? 'scroll to browse · scroll up or esc to leave'
                     : 'scroll to zoom in'
                   : zoomed
-                    ? 'use ← → arrow keys to browse · esc or double-click outside to zoom out'
+                    ? 'use ← → arrow keys to browse · esc to leave'
                     : 'click the screen to zoom in'}
             </div>
           </div>
@@ -543,6 +558,10 @@ export function ResumeScreen({
             }}
           />
         )}
+
+        {/* Only the full-size desktop is a shared space: the laptop preview and
+            the phone overlay never connect. */}
+        {onExit && zoomed && <Cursors onCount={setPeers} />}
 
         <Dock magnify={isScreen}>
           <DockItem

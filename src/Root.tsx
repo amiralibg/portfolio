@@ -5,12 +5,24 @@ import App from './App'
 // nothing about it ships to someone visiting the portfolio.
 const AdminApp = lazy(() => import('./admin/AdminApp'))
 
+// PROTOTYPE — throwaway redesign concept (direction D). Remove with src/concepts/.
+const DeskConcept = lazy(() => import('./concepts/DeskConcept'))
+
 /** The whole routing story: one private path, everything else is the
  *  portfolio. The site itself uses hash links (`#projects/doran`) so it can be
  *  hosted statically — this is the only real path, and nginx's SPA fallback
  *  already serves index.html for it. */
 export default function Root() {
-  const isAdmin = window.location.pathname.replace(/\/+$/, '') === '/admin'
+  const path = window.location.pathname.replace(/\/+$/, '')
+  const isAdmin = path === '/admin'
+
+  if (path === '/concept-desk') {
+    return (
+      <Suspense fallback={null}>
+        <DeskConcept />
+      </Suspense>
+    )
+  }
 
   if (!isAdmin) return <App />
 

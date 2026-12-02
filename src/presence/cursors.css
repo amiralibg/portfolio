@@ -1,0 +1,48 @@
+/* Other visitors' cursors on the full-size desktop. */
+
+.cursors {
+  position: absolute;
+  inset: 0;
+  z-index: 12; /* over windows, panels and the notification; never clickable */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cursor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  /* Moves arrive ~20 times a second; easing between them hides the steps. */
+  transition:
+    left 0.09s linear,
+    top 0.09s linear,
+    opacity 0.4s ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.cursor[data-placed="true"] {
+  opacity: 1;
+}
+
+/* A replay of an earlier visit, not someone here now. The frame loop already
+   interpolates it, so no easing on top. */
+.cursor.ghost {
+  transition: opacity 0.6s ease;
+}
+
+.cursor.ghost[data-placed="true"] {
+  opacity: 0.38;
+}
+
+.menubar-peers {
+  color: var(--scr-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    transition: opacity 0.4s ease;
+  }
+}
