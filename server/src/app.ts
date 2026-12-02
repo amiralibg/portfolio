@@ -6,6 +6,7 @@ import { contactRouter } from './routes/contact.routes'
 import { adminRouter } from './routes/admin.routes'
 import { errorHandler, notFound } from './middleware/error'
 import { verifyNotifier } from './services/notify.service'
+import { attachPresence } from './services/presence.service'
 
 const app = express()
 
@@ -60,10 +61,13 @@ app.use('/api/admin', adminRouter)
 app.use(notFound)
 app.use(errorHandler)
 
-app.listen(config.port, () => {
+const server = app.listen(config.port, () => {
   console.log(`[server] contact API listening on :${config.port}`)
   console.log(`[server] allowed origins: ${config.corsOrigins.join(', ') || '(none configured)'}`)
   void verifyNotifier()
 })
+
+// Shared cursors ride the same port as a WebSocket upgrade on /api/presence.
+attachPresence(server)
 
 export default app

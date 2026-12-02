@@ -148,8 +148,10 @@ body {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  contain: strict;
+  will-change: transform;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .vignette {
@@ -197,7 +199,7 @@ body {
 }
 
 .loading.exit .loading-panel {
-  transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1) 0.5s;
+  transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1) 0.2s;
 }
 
 .loading.exit .loading-panel.top {
@@ -253,8 +255,8 @@ body {
 
 .loading.exit .loading-letter {
   transform: translateY(0);
-  animation: letter-out 0.55s cubic-bezier(0.7, 0, 0.84, 0) forwards;
-  animation-delay: calc(var(--i) * 22ms);
+  animation: letter-out 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  animation-delay: calc(var(--i) * 14ms);
 }
 
 @keyframes letter-out {
@@ -424,20 +426,31 @@ body {
 }
 
 .is-ready .hint {
-  animation:
-    fade-up-center 0.9s ease 1.5s both,
-    hint-glow 2.6s ease-in-out 2.4s infinite;
+  animation: fade-up-center 0.75s ease 0.8s both;
+}
+
+.hint::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 16px 1px color-mix(in srgb, var(--accent) 35%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-ready .hint::after {
+  animation: hint-glow 2.6s ease-in-out 1.5s infinite;
 }
 
 @keyframes hint-glow {
   0%,
   100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
-    border-color: var(--line);
+    opacity: 0;
   }
   50% {
-    box-shadow: 0 0 16px 1px color-mix(in srgb, var(--accent) 45%, transparent);
-    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    opacity: 1;
   }
 }
 
@@ -772,9 +785,7 @@ body {
   inset: 0;
   z-index: -1;
   border-radius: 20px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
-    var(--dock-glass);
+  background: var(--dock-glass);
   box-shadow:
     inset 0 0 0 1px var(--dock-rim),
     0 0 0 0.5px var(--dock-edge),
@@ -2054,24 +2065,37 @@ body {
 /* ---------- availability ---------- */
 
 .avail-dot {
+  position: relative;
   display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #34d399;
   flex-shrink: 0;
+}
+
+.avail-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.55);
+  pointer-events: none;
   animation: avail-pulse 2.2s ease-out infinite;
 }
 
 @keyframes avail-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+    transform: scale(1);
+    opacity: 0.85;
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+    transform: scale(2.4);
+    opacity: 0;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
@@ -3139,6 +3163,78 @@ body {
 .window-body::-webkit-scrollbar-thumb {
   background: var(--scr-line);
   border-radius: 4px;
+}
+
+/* ---------- desktop: the full-size OS ---------- */
+/* The laptop is only the opening shot. Once the camera has flown the 3D screen
+   up to cover the viewport, this layer fades in over it: the same desktop, laid
+   out in real pixels at the browser's size instead of a 1336px plane scaled in
+   3D. The delay is the flight time. */
+
+.os-fullbleed {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--scr-bg);
+  overflow: hidden;
+  animation: os-in 0.5s ease 0.75s both;
+}
+
+@keyframes os-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.os-fullbleed.closing {
+  animation: os-out 0.3s ease both;
+  pointer-events: none;
+}
+
+@keyframes os-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Scroll mode: opacity is scrubbed inline by the scroll progress (applyIntro). */
+.os-fullbleed.scroll-scrub {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+.os-fullbleed.scroll-scrub.glide {
+  transition: opacity 0.4s ease;
+}
+
+.os-fullbleed .screen {
+  height: 100dvh;
+}
+
+/* A window that simply filled a 27" display would be a wall of text. Keep it
+   at a readable size and centre it, like a freshly opened app. */
+.os-fullbleed .desktop {
+  justify-content: center;
+}
+
+.os-fullbleed .window {
+  flex: 0 1 900px;
+  align-self: center;
+  width: min(1240px, calc(100% - 96px));
+  margin: 20px 0 84px;
+}
+
+.os-fullbleed .window.maximized {
+  align-self: stretch;
+  margin: 0 0 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-fullbleed {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
 }
 
 /* ---------- mobile fullscreen overlay ---------- */

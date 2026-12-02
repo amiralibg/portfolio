@@ -110,9 +110,31 @@ export function useScrollMode({
       lockUntil = performance.now() + SWITCH_COOLDOWN
     }
 
+    const syncIfExternal = () => {
+      // External writes (rail jumpTo / exitScroll / mode change) win: resync.
+      if (zoomProgressRef.current !== lastWrittenZoom) {
+        zoomCurrent = zoomTarget = clamp(zoomProgressRef.current, 0, 1)
+        lastWrittenZoom = zoomProgressRef.current
+        syncScroll = true
+      }
+      const body = bodyRef.current
+      if (engagedRef.current && body && syncScroll) {
+        scrollCurrent = scrollTarget = body.scrollTop
+        syncScroll = false
+      }
+    }
+
+    const kick = () => {
+      if (!raf) {
+        lastTime = performance.now()
+        raf = requestAnimationFrame(tick)
+      }
+    }
+
     // Consume a scroll delta by moving the appropriate target.
     const advance = (dy: number) => {
       if (performance.now() < lockUntil) return
+      syncIfExternal()
 
       // Phase 1 — scrub the intro (camera / modal) until fully engaged.
       if (!engagedRef.current) {
@@ -129,6 +151,7 @@ export function useScrollMode({
           return
         }
         zoomTarget = clamp(zoomTarget + dy * ZOOM_PER_PX, 0, 1)
+        kick()
         return
       }
 
@@ -182,25 +205,22 @@ export function useScrollMode({
           }
         }
       }
+      kick()
     }
 
     const tick = (now: number) => {
-      raf = requestAnimationFrame(tick)
+      raf = 0
       const dt = Math.min((now - lastTime) / 1000, 0.05)
       lastTime = now
       const k = snap ? 1 : 1 - Math.exp(-EASE * dt)
 
-      // External writes (rail jumpTo / exitScroll / mode change) win: resync.
-      if (zoomProgressRef.current !== lastWrittenZoom) {
-        zoomCurrent = zoomTarget = clamp(zoomProgressRef.current, 0, 1)
-        lastWrittenZoom = zoomProgressRef.current
-        syncScroll = true
-      }
+      syncIfExternal()
 
       // Touch inertia: feed the decaying fling velocity back through advance.
       if (touchY == null && Math.abs(flingVel) > FLING_MIN) {
         advance(flingVel * dt)
         flingVel *= Math.exp(-FLING_DECAY * dt)
+        if (Math.abs(flingVel) <= FLING_MIN) flingVel = 0
       }
 
       // Let edge intent leak away while idle, so a stray nudge minutes later
@@ -224,18 +244,26 @@ export function useScrollMode({
 
       // Glide the active tab's scroll.
       const body = bodyRef.current
+      let scrolling = false
       if (engagedRef.current && body) {
-        if (syncScroll) {
-          scrollCurrent = scrollTarget = body.scrollTop
-          syncScroll = false
-        }
         const max = body.scrollHeight - body.clientHeight
         scrollTarget = clamp(scrollTarget, 0, max)
         if (scrollCurrent !== scrollTarget) {
           scrollCurrent += (scrollTarget - scrollCurrent) * k
           if (Math.abs(scrollTarget - scrollCurrent) < 0.4) scrollCurrent = scrollTarget
           body.scrollTop = scrollCurrent
+          scrolling = scrollCurrent !== scrollTarget
         }
+      }
+
+      // Only keep the rAF loop alive while something is actively easing or decaying.
+      if (
+        zoomCurrent !== zoomTarget ||
+        scrolling ||
+        edgeIntent !== 0 ||
+        (touchY == null && Math.abs(flingVel) > FLING_MIN)
+      ) {
+        kick()
       }
     }
 
@@ -268,7 +296,10 @@ export function useScrollMode({
       if (touchY == null) return
       touchY = null
       // Ignore stale velocity if the finger rested before lifting.
-      if (performance.now() - lastTouchTime < 90) flingVel = touchVel
+      if (performance.now() - lastTouchTime < 90) {
+        flingVel = touchVel
+        if (Math.abs(flingVel) > FLING_MIN) kick()
+      }
       touchVel = 0
     }
 
@@ -305,7 +336,6 @@ export function useScrollMode({
       }
     }
 
-    raf = requestAnimationFrame(tick)
     window.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('touchstart', onTouchStart, { passive: true })
     window.addEventListener('touchmove', onTouchMove, { passive: false })

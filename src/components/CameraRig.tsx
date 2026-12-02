@@ -15,6 +15,12 @@ const LAPTOP_HALF_W = 21
 const V_FILL = 0.9
 const H_FILL = 0.97
 const TOP_REVEAL = 1.0 // world units, along the screen's up axis
+// Cover framing (desktop): the display panel itself, without bezel. The camera
+// stops where the panel just overflows the viewport on both axes, so the
+// full-size DOM desktop can fade in over it with nothing else in frame.
+const PANEL_HALF_W = 17.2
+const PANEL_HALF_H = 11.12
+const COVER_OVERSHOOT = 0.97
 
 const desiredPos = new THREE.Vector3()
 const desiredTarget = new THREE.Vector3()
@@ -35,6 +41,8 @@ interface CameraRigProps {
   zoomProgressRef?: RefObject<number>
   /** Fraction of the full zoom the scroll travels (mobile only nudges in). */
   maxZoom?: number
+  /** Fly all the way in until the panel covers the viewport (desktop). */
+  cover?: boolean
   /** Snap to pose and drop the pointer drift for prefers-reduced-motion. */
   reducedMotion?: boolean
 }
@@ -49,16 +57,19 @@ function idleFraming(state: { pointer: THREE.Vector2 }, hHalf: number, engage = 
 }
 
 // Frame the open lid's screen, sitting it slightly low so the bezel shows.
-function screenFraming(screen: THREE.Group, vHalf: number, hHalf: number) {
-  const dist = Math.max(
-    SCREEN_HALF_H / Math.tan(vHalf) / V_FILL,
-    SCREEN_HALF_W / Math.tan(hHalf) / H_FILL,
-  )
+function screenFraming(screen: THREE.Group, vHalf: number, hHalf: number, cover = false) {
+  const dist = cover
+    ? Math.min(PANEL_HALF_H / Math.tan(vHalf), PANEL_HALF_W / Math.tan(hHalf)) * COVER_OVERSHOOT
+    : Math.max(
+        SCREEN_HALF_H / Math.tan(vHalf) / V_FILL,
+        SCREEN_HALF_W / Math.tan(hHalf) / H_FILL,
+      )
+  const lift = cover ? 0 : TOP_REVEAL
   screen.getWorldPosition(screenPos)
   screen.getWorldDirection(screenNormal)
   screenUp.setFromMatrixColumn(screen.matrixWorld, 1).normalize()
-  zoomPos.copy(screenPos).addScaledVector(screenNormal, dist).addScaledVector(screenUp, TOP_REVEAL)
-  zoomTarget.copy(screenPos).addScaledVector(screenUp, TOP_REVEAL)
+  zoomPos.copy(screenPos).addScaledVector(screenNormal, dist).addScaledVector(screenUp, lift)
+  zoomTarget.copy(screenPos).addScaledVector(screenUp, lift)
 }
 
 export function CameraRig({
@@ -68,11 +79,16 @@ export function CameraRig({
   scrollMode,
   zoomProgressRef,
   maxZoom = 1,
+  cover,
   reducedMotion,
 }: CameraRigProps) {
   const lookAt = useRef(new THREE.Vector3().copy(DEFAULT_TARGET))
 
-  useFrame((state, delta) => {
+  useFrame((state, rawDelta) => {
+    // The canvas is paused while the full-size desktop covers it; the first
+    // frame back would otherwise carry the whole pause as one delta and snap
+    // the camera to its idle pose instead of pulling back.
+    const delta = Math.min(rawDelta, 0.05)
     const cam = state.camera as THREE.PerspectiveCamera
     const vHalf = THREE.MathUtils.degToRad(cam.fov) / 2
     const hHalf = Math.atan(Math.tan(vHalf) * cam.aspect)
@@ -91,7 +107,7 @@ export function CameraRig({
       const e = s * maxZoom
       idleFraming(state, hHalf, Math.max(s, noSway))
       if (screenRef.current && zp > 0) {
-        screenFraming(screenRef.current, vHalf, hHalf)
+        screenFraming(screenRef.current, vHalf, hHalf, cover)
         desiredPos.copy(idlePos).lerp(zoomPos, e)
         desiredTarget.copy(idleTarget).lerp(zoomTarget, e)
       } else {
@@ -99,7 +115,7 @@ export function CameraRig({
         desiredTarget.copy(idleTarget)
       }
     } else if (zoomed && screenRef.current) {
-      screenFraming(screenRef.current, vHalf, hHalf)
+      screenFraming(screenRef.current, vHalf, hHalf, cover)
       desiredPos.copy(zoomPos)
       desiredTarget.copy(zoomTarget)
     } else {

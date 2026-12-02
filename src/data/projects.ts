@@ -22,7 +22,7 @@ export interface Project extends CaseStudy {
 }
 
 /** When the fallback star counts were last checked by hand. */
-export const STARS_UPDATED = '2026-10-21'
+export const STARS_UPDATED = '2026-12-02'
 
 export const projects: Project[] = [
   {
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     year: '2026',
     role: 'Creator & maintainer',
     kind: 'open source',
-    stars: 259,
+    stars: 258,
     featured: true,
     story: {
       problem:
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     year: '2026',
     role: 'Creator & maintainer',
     kind: 'open source',
-    stars: 17,
+    stars: 18,
     featured: true,
     story: {
       problem:
@@ -106,7 +106,7 @@ export const projects: Project[] = [
     year: '2026',
     role: 'Creator & maintainer',
     kind: 'open source',
-    stars: 82,
+    stars: 85,
     featured: true,
     story: {
       problem:
@@ -117,17 +117,18 @@ export const projects: Project[] = [
         'A twelve-package monorepo built around a zero-dependency Jalali date engine: ' +
         'a natural-language Persian date parser, a holidays dataset, Zod schemas, an ' +
         'ESLint plugin and a codemod — plus accessible UI adapters for React, Vue, ' +
-        'Svelte, Angular and Web Components, so the framework you use is not a factor.',
+        'Svelte, Angular and Web Components, backed by 66 Vitest suites, Playwright ' +
+        'cross-framework smoke tests, and a 23 kB CI bundle-size gate.',
       impact:
         'One coherent, typed toolkit replaces a pile of ad-hoc utilities. Install, ' +
         'import, and Persian dates just work — whatever you build in.',
     },
     metrics: [
       { value: '12', label: 'packages' },
-      { value: '5', label: 'framework adapters' },
-      { value: '0', label: 'runtime deps in core' },
+      { value: '66', label: 'Vitest suites' },
+      { value: '23 kB', label: 'CI bundle gate' },
     ],
-    tech: ['TypeScript', 'Turborepo', 'React', 'Vue', 'Svelte', 'Angular', 'Web Components', 'Vitest'],
+    tech: ['TypeScript', 'Turborepo', 'React', 'Vue', 'Svelte', 'Angular', 'Web Components', 'Vitest', 'Playwright'],
     links: { docs: 'https://amiralibg.github.io/Doran/', github: 'https://github.com/amiralibg/Doran' },
   },
   {
@@ -163,6 +164,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'weft',
+    cover: '/projects/weft.webp',
+    gallery: ['/projects/weft-app.webp'],
     name: 'Weft',
     tagline: 'A tiling window manager for macOS, with your shortcuts built in',
     year: '2026',
@@ -175,8 +178,9 @@ export const projects: Project[] = [
         'plus a hotkey daemon that launches a process on every keypress. Some also ' +
         'want System Integrity Protection switched off.',
       built:
-        'One small native Swift app that tiles each macOS desktop as a workspace and ' +
-        'handles shortcuts in-process. BSP and float layouts per space, moves that ' +
+        'One small native Swift app that tiles each macOS desktop as a workspace, ' +
+        'handles shortcuts in-process, and guards window moves against stale ' +
+        'Accessibility writes. BSP and float layouts per space, moves that ' +
         'restructure the layout tree instead of swapping sizes, stacks, vim-style ' +
         'modes, window rules, multi-display, and a menu-bar app with a visual settings ' +
         'editor and a ⌘K keybinding cheatsheet.',

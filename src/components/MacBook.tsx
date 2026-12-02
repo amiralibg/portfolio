@@ -29,7 +29,6 @@ interface MacBookProps {
   notifState?: 'hidden' | 'in' | 'out'
   onNotifClick?: () => void
   onNotifDismiss?: () => void
-  bodyRef?: RefObject<HTMLDivElement | null>
   /** Freeze the idle float and snap transforms for prefers-reduced-motion. */
   reducedMotion?: boolean
 }
@@ -51,7 +50,6 @@ export function MacBook({
   notifState,
   onNotifClick,
   onNotifDismiss,
-  bodyRef,
   reducedMotion,
 }: MacBookProps) {
   const group = useRef<THREE.Group>(null)
@@ -142,10 +140,13 @@ export function MacBook({
           34.39 units wide, leaning back 20° and facing +Z. Nudged 0.1 along
           the normal to avoid z-fighting with the glass. */}
       <group ref={screenRef} position={[0, 11.78, -16.86]} rotation-x={-0.349}>
-        <Html className="screen-html" transform occlude scale={1.03} zIndexRange={[10, 0]}>
+        <Html className="screen-html" transform scale={1.03} zIndexRange={[10, 0]}>
           <div className="screen-content" onPointerDown={(e) => e.stopPropagation()}>
+            {/* A preview only. The desktop people actually use is the
+                full-size DOM one App mounts once the camera arrives, so this
+                copy never takes keys or the scroll-mode body ref. */}
             <ResumeScreen
-              zoomed={active}
+              zoomed={false}
               theme={theme}
               onToggleTheme={onToggleTheme}
               scrollMode={scrollMode}
@@ -157,7 +158,6 @@ export function MacBook({
               notifState={notifState}
               onNotifClick={onNotifClick}
               onNotifDismiss={onNotifDismiss}
-              bodyRef={bodyRef}
             />
             {!active && onScreenClick && (
               <div className="screen-clickguard" onClick={onScreenClick} title="Click to zoom in" />

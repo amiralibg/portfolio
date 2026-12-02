@@ -1,0 +1,185 @@
+/* PROTOTYPE — styles for the /concept-desk throwaway. Self-contained on
+   purpose: no theme tokens, so it can be deleted without touching index.css. */
+
+.desk-concept {
+  position: fixed;
+  inset: 0;
+  background: #0d0d11;
+  color: #f2f2f7;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --accent: #d9532f;
+}
+
+.desk-head {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 28px;
+  pointer-events: none;
+}
+
+.desk-head strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.desk-head span,
+.desk-head em {
+  font: 12px var(--mono);
+  color: #9a9aac;
+}
+
+.desk-head em {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.desk-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  margin: 0;
+  translate: -50% 0;
+  font: 12px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a9aac;
+  pointer-events: none;
+}
+
+.desk-tag {
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(13, 13, 17, 0.72);
+  font: 11px var(--mono);
+  color: #c3c3d0;
+  white-space: nowrap;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.desk-tag.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.desk-panel {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  padding: 24px;
+  translate: 0 -50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: #16161b;
+  animation: desk-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes desk-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+.desk-meta {
+  margin: 0 0 10px;
+  font: 11px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.desk-panel h2 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.desk-tagline {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #b4b4c2;
+}
+
+.desk-panel img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+.desk-panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-panel li {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  font: 11px var(--mono);
+  color: #c3c3d0;
+}
+
+.desk-cta,
+.desk-panel button {
+  display: block;
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 40px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.desk-cta {
+  margin-bottom: 8px;
+  background: #f2f2f7;
+  color: #0d0d11;
+}
+
+.desk-panel button {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: none;
+  color: #c3c3d0;
+  line-height: 38px;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .desk-panel {
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    max-height: 52vh;
+    translate: none;
+  }
+}

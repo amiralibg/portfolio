@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import type { RefObject } from 'react'
 import type { Group } from 'three'
 import { Canvas } from '@react-three/fiber'
@@ -21,6 +21,10 @@ interface SceneProps {
   scrollMode: boolean
   /** Caps how far the scroll zoom travels (mobile nudges in only partway). */
   cameraMaxZoom?: number
+  /** Desktop: fly in until the panel covers the viewport. */
+  cover?: boolean
+  /** The full-size desktop is covering the canvas — stop rendering. */
+  paused?: boolean
   zoomProgressRef: RefObject<number>
   section: SectionId
   onSectionChange: (id: SectionId) => void
@@ -30,7 +34,6 @@ interface SceneProps {
   notifState?: 'hidden' | 'in' | 'out'
   onNotifClick?: () => void
   onNotifDismiss?: () => void
-  bodyRef?: RefObject<HTMLDivElement | null>
   reducedMotion: boolean
   /** Fires once the model + environment have finished loading. */
   onReady: () => void
@@ -58,6 +61,8 @@ export default function Scene({
   onScreenClick,
   scrollMode,
   cameraMaxZoom,
+  cover,
+  paused,
   zoomProgressRef,
   section,
   onSectionChange,
@@ -67,15 +72,28 @@ export default function Scene({
   notifState,
   onNotifClick,
   onNotifDismiss,
-  bodyRef,
   reducedMotion,
   onReady,
 }: SceneProps) {
+  const [hidden, setHidden] = useState(() =>
+    typeof document !== 'undefined' ? document.hidden : false,
+  )
+
+  useEffect(() => {
+    const onVis = () => setHidden(document.hidden)
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [])
+
   return (
     /* dpr is capped at 1.5 rather than 2: on a retina display, 2 means four
        times the pixels of 1, and for a single soft-lit product shot the extra
        resolution is not worth roughly doubling the fragment work. */
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 30, 150], fov: 35 }}>
+    <Canvas
+      dpr={[1, 1.5]}
+      camera={{ position: [0, 30, 150], fov: 35 }}
+      frameloop={paused || hidden ? 'never' : 'always'}
+    >
       <pointLight position={[10, 10, 10]} intensity={1.5} />
       <Suspense fallback={null}>
         <MacBook
@@ -95,14 +113,12 @@ export default function Scene({
           notifState={notifState}
           onNotifClick={onNotifClick}
           onNotifDismiss={onNotifDismiss}
-          bodyRef={bodyRef}
           reducedMotion={reducedMotion}
         />
-        {/* Self-hosted, NOT `preset="city"`. The preset fetches this same file
-            from raw.githack.com, which now 403s — and because the loader waits
-            on this Suspense boundary, a failed fetch left the site stuck on the
-            loading screen forever. Same reason public/draco/ is vendored. */}
-        <Environment files="/hdri/potsdamer_platz_1k.hdr" />
+        {/* Downsampled 256×128 self-hosted HDR (130 KB vs 1.5 MB 1k) for
+            natural aluminum reflections without network bloat or sharp
+            procedural lightformer edges. */}
+        <Environment files="/hdri/potsdamer_platz_256.hdr" />
         <LoadProbe onReady={onReady} />
       </Suspense>
       {/* `frames` is the important prop here. drei defaults it to Infinity,
@@ -111,17 +127,17 @@ export default function Scene({
           a laptop that only drifts a fraction of a unit.
 
           Keying on `ready` remounts this when the intro starts, resetting the
-          internal counter; 120 frames (~2s) covers the rise-in animation, then
-          it freezes. Before that it renders normally, which is free anyway
-          because the loading screen is still covering everything. */}
+          internal counter; 90 frames covers the rise-in animation, then it
+          freezes. Before that it only bakes 1 frame under the loading curtain. */}
       <ContactShadows
         key={ready ? 'settled' : 'intro'}
-        frames={ready ? 120 : Infinity}
-        position={[0, -0.5, 0]}
+        frames={ready ? 120 : 1}
+        resolution={256}
+        position={[0, -4, 0]}
         opacity={0.4}
         scale={90}
         blur={1.75}
-        far={20}
+        far={25}
       />
       {/* Frame stats on demand — see PerfOverlay for why this ships. */}
       {new URLSearchParams(location.search).has('perf') && <PerfOverlay />}
@@ -131,6 +147,7 @@ export default function Scene({
         screenRef={screenRef}
         scrollMode={scrollMode}
         maxZoom={cameraMaxZoom}
+        cover={cover}
         zoomProgressRef={zoomProgressRef}
         reducedMotion={reducedMotion}
       />
